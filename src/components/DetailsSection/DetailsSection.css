@@ -1,0 +1,291 @@
+.details-section {
+  text-align: center;
+}
+
+/* ————— header: the dove paper cut-out, title + hairline only ————— */
+
+.details-section__paper {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  transform: rotate(-0.6deg);
+}
+
+.details-section__paper > img {
+  width: 100%;
+  height: auto;
+}
+
+/* title sits in the paper's top lobe, above the doves — flex-start, not
+   center: with no button below to hold it up, centering would drop the
+   title onto the doves */
+.details-section__header {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--paper-ink);
+}
+
+.details-section__title {
+  color: var(--paper-ink);
+  margin-top: 18%;
+  padding-inline: 18%;
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
+}
+
+/* .section-heading (typography.css, shared by every card title) was
+   still winning this element's font-size even with a higher-specificity
+   override here — !important forces it, since this is a single narrowly
+   -scoped, intentional exception, not a specificity fight worth chasing
+   further. Sized from a direct fit test: 320px viewport's max one-line
+   size measured 21px, 768px viewport still fits comfortably up to 26px+.
+   GEO only, per request — RU/EN keep the shared size. */
+html[lang="ka"] .details-section__title {
+  font-size: clamp(1.25rem, 4.2vw, 1.7rem) !important;
+}
+
+/* hairline that expands from its own center on reveal. !important
+   throughout: guarantees this wins over the generic [data-reveal]
+   transform:none rule (equal specificity, unreliable cascade order in
+   this build) so it gets scaleX instead of a plain fade. */
+.details-section__rule {
+  display: block;
+  width: 46%;
+  height: 1px;
+  margin: 0.9rem 0;
+  background: rgba(26, 31, 20, 0.32);
+  transition: transform var(--dur-slow) var(--ease-soft) !important;
+}
+
+.reveal-ready .details-section__rule {
+  transform: scaleX(0) !important;
+}
+
+.details-section__rule.is-revealed {
+  transform: scaleX(1) !important;
+}
+
+/* ————— body: the details, on the section background ————— */
+
+.details-section__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  /* wide enough for a roomy map on desktop; the date and timeline are
+     centered with their own widths, so they don't move */
+  max-width: 560px;
+  margin: clamp(1.75rem, 6vw, 2.5rem) auto 0;
+}
+
+.details-section__date {
+  color: var(--text);
+}
+
+.details-section__timeline {
+  list-style: none;
+  position: relative;
+  align-self: stretch;
+  margin: 0.5rem auto 0;
+  max-width: 320px;
+  width: 100%;
+  text-align: left;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+/* the hairline itself — draws downward when the timeline scrolls into
+   view (the <ol> carries data-reveal, so the engine adds .is-revealed),
+   while the rows fade in on their own staggered delays */
+.details-section__timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform-origin: top;
+  transition: transform var(--dur-slow) var(--ease-soft);
+}
+
+.reveal-ready .details-section__timeline::before {
+  transform: scaleY(0);
+}
+
+.reveal-ready .details-section__timeline.is-revealed::before {
+  transform: scaleY(1);
+}
+
+.details-section__entry {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.details-section__entry::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.5rem - 2.5px);
+  top: 0.5em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--olive-light);
+}
+
+.details-section__time {
+  color: var(--sage);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.details-section__event {
+  color: var(--text);
+}
+
+/* ————— map card: a small framed print — bone paper, the map as its
+   picture, the venue as its caption, like the polaroid photos. The map
+   stays live (pan, zoom, Google's own "open in Maps" for directions). */
+
+.details-section__map {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 8px 8px 0;
+  background: var(--bone);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 18px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.details-section__map-window {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  /* the "paper" the map is printed on, seen while it loads */
+  background: var(--bone-shadow);
+}
+
+/* wider on desktop: Google's place card (name, address, rating) opens
+   top-left at these sizes and needs the room to clear the pin */
+@media (min-width: 600px) {
+  .details-section__map-window {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* faint inner edge so the map reads as printed into the frame, not
+   pasted on top — sits over the map but never takes a touch or click */
+.details-section__map-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(26, 31, 20, 0.14),
+    inset 0 0 24px rgba(26, 31, 20, 0.16);
+}
+
+.details-section__map-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -60%);
+  fill: none;
+  stroke: var(--olive);
+  stroke-width: 1.4;
+  opacity: 0.6;
+}
+
+.details-section__map-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  /* toned down to sit in the invitation's olive palette; full colour
+     again while someone is actually using it (below) */
+  filter: saturate(0.7) sepia(0.14) contrast(0.97);
+  transition:
+    opacity 700ms var(--ease-out),
+    filter 400ms ease;
+}
+
+.details-section__map-frame.is-loaded {
+  opacity: 1;
+}
+
+.details-section__map-frame.is-focused {
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .details-section__map-window:hover .details-section__map-frame {
+    filter: none;
+  }
+}
+
+/* focus ring while the map has focus. .is-focused is set from JS
+   (useFrameFocused): with focus inside the cross-origin embed, Chrome
+   matches neither :focus nor :focus-visible on the iframe. The ring sits
+   in the bone margin, and also marks the map as active when tapped. */
+.details-section__map-frame:focus,
+.details-section__map-frame.is-focused {
+  outline: 2px solid var(--olive-light);
+  outline-offset: 3px;
+}
+
+.details-section__venue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 0.5rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--paper-ink);
+}
+
+html[lang="ka"] .details-section__venue {
+  font-family: var(--font-geo-display);
+  font-weight: 400;
+}
+
+.details-section__venue-pin {
+  width: 0.95em;
+  height: 0.95em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--olive);
+  stroke-width: 1.6;
+}
+
+/* the rows and the rest already follow the engine's reduced-motion
+   policy (animations.css: a short opacity fade, no movement); the
+   timeline hairline and the map's load fade are outside that, so they
+   just show */
+@media (prefers-reduced-motion: reduce) {
+  .details-section__timeline::before {
+    transition: none;
+  }
+
+  .reveal-ready .details-section__timeline::before {
+    transform: none;
+  }
+
+  .details-section__map-frame {
+    transition: none;
+  }
+}

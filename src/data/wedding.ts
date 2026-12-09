@@ -13,11 +13,14 @@ export const wedding = {
   shortDate: '02.09.2026',
   rsvpDeadline: { ka: '10.08.2026-მდე', ru: 'до 10.08.2026', en: 'by 10.08.2026' },
   venue: {
-    ka: 'რესტორანი „ლისი მერე“',
-    ru: 'Ресторан «Лиси Мере»',
-    en: 'Lisi Mere Restaurant',
+    ka: 'ხეივნის ჩრდილში',
+    ru: 'Хеивнис Чрдилши',
+    en: 'Kheivnis Chrdilshi',
   },
-  mapUrl: 'https://maps.app.goo.gl/ek8ms6CT4Mg4vc7m9',
+  /* Embedded map in the details section. The embed searches Google Maps
+     for the listing name near these coordinates, so the pin carries the
+     venue's name (searching by coordinates alone shows a bare pin). */
+  location: { lat: 42.3890482, lng: 42.43114, mapsQuery: 'Kheivnis Chrdilshi', zoom: 15 },
   schedule: [
     {
       time: '18:00',

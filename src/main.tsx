@@ -6,6 +6,7 @@ import App from './App';
 import { LanguageProvider } from './context/LanguageContext';
 import { InvitationProvider } from './context/InvitationContext';
 import './styles/tokens.css';
+import './styles/buttons.css';
 import './styles/base.css';
 import './styles/background.css';
 import './styles/typography.css';

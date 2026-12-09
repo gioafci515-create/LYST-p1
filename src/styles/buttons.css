@@ -1,0 +1,55 @@
+/* Shared buttons, used across several components — not owned by any one
+   of them. Imported in main.tsx ahead of base.css and animations.css,
+   the same position in the bundle these rules had when they lived in
+   component stylesheets, so equal-specificity ties with [data-reveal]
+   and the global button/link rules resolve exactly as before. Tap
+   feedback (:active) lives in animations.css. */
+
+/* solid button — RSVP card and photo-upload card. min-width holds them to
+   the same visual size regardless of the languages' different text
+   lengths; every card using it must set its own margin-top/bottom, no
+   layout rules here, only the button itself. */
+.paper-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  background: var(--olive);
+  color: var(--lace);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  border-radius: 2px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(26, 31, 20, 0.18);
+  /* opacity's delay is written inline here (not left to the generic
+     [data-reveal] transition-delay rule) because this whole shorthand
+     already needs its own short, undelayed timing for the hover/press
+     transform+background — a second rule fighting for transition-delay
+     on the same element is exactly the kind of equal-specificity cascade
+     tie that's been unreliable in this build. */
+  transition:
+    transform 0.3s ease-in-out,
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    opacity var(--dur-base) var(--ease-out)
+      calc(var(--i, 0) * var(--stagger) + var(--delay, 0ms));
+}
+/* !important on transform: .paper-cta also carries data-reveal="fade",
+   and once settled [data-reveal].is-revealed{transform:none} (animations.css)
+   ties this rule's specificity exactly — same equal-specificity cascade
+   fight hit elsewhere in this build, same fix. */
+@media (hover: hover) and (pointer: fine) {
+  .paper-cta:hover {
+    background: var(--olive-light);
+    box-shadow: 0 3px 9px rgba(26, 31, 20, 0.24);
+    transform: scale(1.06) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-cta:hover {
+    transform: scale(1.02) !important;
+  }
+}

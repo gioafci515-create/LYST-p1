@@ -40,9 +40,9 @@
   --surface:        var(--forest);
   --surface-raised: var(--olive-deep);
 
-  /* cherry — modal "windows" only (RSVP, photo upload, details, dress
-     code), scoped via .modal__panel reassigning the aliases above, not
-     used anywhere in the base site palette */
+  /* cherry — modal "windows" (RSVP, photo upload), scoped via
+     .modal__panel reassigning the aliases above, plus the dress-code
+     card, which references these directly */
   --cherry-void:    #1C0B0E;
   --cherry:         #7A2A38;
   --cherry-light:   #A8465A;

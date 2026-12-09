@@ -4,8 +4,7 @@ import { wedding } from '../../data/wedding';
 import { IntroSection } from '../IntroSection';
 import { PhotoSection } from '../PhotoSection';
 import { LetterSection } from '../LetterSection';
-import { DetailsTeaser } from '../DetailsTeaser';
-import { DetailsModal } from '../DetailsModal';
+import { DetailsSection } from '../DetailsSection';
 import { DressCodeSection } from '../DressCodeSection';
 import { BackToTop } from '../BackToTop';
 import { EventNotice } from '../EventNotice';
@@ -19,7 +18,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { Footer } from '../Footer';
 import './Invitation.css';
 
-type OpenModal = 'details' | 'rsvp' | 'photos' | null;
+type OpenModal = 'rsvp' | 'photos' | null;
 
 /** STATE 3+: the scrollable invitation and its overlay modals. */
 export function Invitation() {
@@ -32,7 +31,7 @@ export function Invitation() {
       <IntroSection />
       <PhotoSection photo={wedding.photos.photo1} altKey="photoAlt1" />
       <LetterSection />
-      <DetailsTeaser onOpen={() => setOpenModal('details')} />
+      <DetailsSection />
       <DressCodeSection />
       <PhotoSection photo={wedding.photos.photo2} altKey="photoAlt2" />
       <EventNotice />
@@ -51,7 +50,6 @@ export function Invitation() {
 
       <BackToTop modalOpen={openModal !== null} />
 
-      {openModal === 'details' && <DetailsModal onClose={() => setOpenModal(null)} />}
       {openModal === 'rsvp' && (
         <RsvpModal
           initialSuccess={hasSubmitted}

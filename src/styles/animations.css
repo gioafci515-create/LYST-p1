@@ -130,10 +130,6 @@ html[lang='ka'] .line {
   transform: scale(0.93);
 }
 
-.teaser-cta:active {
-  transform: scale(0.96);
-}
-
 .dress-section__heart:active {
   transform: scale(1.22);
 }
@@ -159,7 +155,6 @@ html[lang='ka'] .line {
 
 @media (prefers-reduced-motion: reduce) {
   .paper-cta:active,
-  .teaser-cta:active,
   .dress-section__heart:active,
   .music-toggle:active,
   .back-to-top:active,

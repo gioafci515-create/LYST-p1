@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { wedding } from '../src/data/wedding';
 
 const PASS = process.env.VERIFY_PASS ?? '1';
 const SHOT_DIR = path.join('test-results', 'screens', `pass-${PASS}`);
@@ -50,6 +51,12 @@ for (const vp of viewports) {
         if (res.status() >= 400) errors.push(`http ${res.status()}: ${res.url()}`);
       });
 
+      // the details section embeds a live Google map — stub it so the run
+      // stays offline-safe and Google's own console/network noise can't
+      // trip the error check below
+      await page.route(/^https:\/\/maps\.google\.com\/maps/, (route) =>
+        route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>map</title>' }),
+      );
       await page.addInitScript((l) => {
         localStorage.setItem('invite-lang', l);
         localStorage.removeItem('invite-rsvp');
@@ -93,7 +100,7 @@ for (const vp of viewports) {
         '.intro',
         '.photo-section >> nth=0',
         '.letter',
-        '.details-teaser',
+        '.details-section',
         '.dress-section',
         '.photo-section >> nth=1',
         '.event-notice',
@@ -105,6 +112,18 @@ for (const vp of viewports) {
       for (const [i, selector] of sections.entries()) {
         await page.locator(selector).scrollIntoViewIfNeeded();
         await page.evaluate(() => window.scrollBy(0, 150));
+        // a section taller than the viewport (wedding details with its map
+        // at 320px and 1280x800) still has reveal targets below the line —
+        // keep scrolling through it, as a guest would. Smooth (the page's
+        // own scroll-behavior), so everything in between crosses the
+        // reveal line too.
+        await page.locator(selector).evaluate((el) => {
+          const targets = el.matches('[data-reveal]') ? [el] : el.querySelectorAll('[data-reveal]');
+          const last = targets[targets.length - 1];
+          if (last && last.getBoundingClientRect().top > window.innerHeight * 0.8) {
+            last.scrollIntoView({ block: 'center' });
+          }
+        });
         // longest reveal on the page: intro decor at up to 1140ms delay +
         // 1800ms (--dur-drift) duration = 2940ms; pad above that
         await page.waitForTimeout(3200);
@@ -131,22 +150,25 @@ for (const vp of viewports) {
       await page.waitForTimeout(400);
       await expect(page.locator('.back-to-top')).toBeVisible();
 
-      // details modal
-      const detailsBtn = page.locator('.details-teaser .paper-cta');
-      await detailsBtn.scrollIntoViewIfNeeded();
-      await detailsBtn.click();
-      await page.waitForSelector('[role="dialog"]');
-      await page.waitForTimeout(450);
-      await shot(page, vp.name, lang, '05-details-modal');
-      await expect(page.locator('.back-to-top')).toHaveCount(0);
-
-      // Escape closes details; focus back to teaser
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(250);
-      const focusReturned = await page.evaluate(
-        () => document.activeElement?.classList.contains('paper-cta') ?? false,
+      // wedding details — inline section, nothing in it opens a modal
+      const details = page.locator('.details-section');
+      await details.scrollIntoViewIfNeeded();
+      await expect(details.locator('.details-section__entry')).toHaveCount(
+        wedding.schedule.length,
       );
-      expect(focusReturned, 'focus returned to details trigger').toBe(true);
+      // no buttons, no links out — the location is shown in place
+      await expect(details.locator('button, a')).toHaveCount(0);
+      const map = details.locator('.details-section__map-frame');
+      await expect(map).toHaveAttribute('src', /^https:\/\/maps\.google\.com\/maps\?.*output=embed/);
+      await expect(map).toHaveAttribute(
+        'src',
+        new RegExp(`ll=${wedding.location.lat}%2C${wedding.location.lng}`),
+      );
+      await details.locator('.details-section__paper').click();
+      await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+      await map.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(800);
+      await shot(page, vp.name, lang, '05-details-section');
 
       // dress code — standalone section now, not a nested modal
       await page.locator('.dress-section').scrollIntoViewIfNeeded();
@@ -172,6 +194,7 @@ for (const vp of viewports) {
       await page.waitForSelector('.rsvp-form');
       await page.waitForTimeout(450);
       await shot(page, vp.name, lang, '08-rsvp-modal');
+      await expect(page.locator('.back-to-top')).toHaveCount(0);
       await assertNoHorizontalOverflow(page, 'rsvp modal');
 
       await page.click('.rsvp-form__submit');
@@ -185,8 +208,14 @@ for (const vp of viewports) {
       await page.click('.rsvp-form__submit');
       await page.waitForSelector('.rsvp-success', { timeout: 10_000 });
       await shot(page, vp.name, lang, '10-rsvp-success');
+
+      // Escape closes RSVP; focus back to its trigger
       await page.keyboard.press('Escape');
       await page.waitForTimeout(250);
+      const focusReturned = await page.evaluate(
+        () => document.activeElement?.matches('.rsvp-teaser .paper-cta') ?? false,
+      );
+      expect(focusReturned, 'focus returned to RSVP trigger').toBe(true);
 
       // photo upload: empty submit → error, one file chosen → success
       // (mock transport in test build, same as RSVP)

@@ -2,7 +2,9 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 60_000,
+  // one full guest flow is ~55s, most of it deliberate reveal waits — 60s
+  // left no headroom and the odd slower run timed out near the end
+  timeout: 90_000,
   retries: 0,
   workers: 2,
   reporter: [['list']],

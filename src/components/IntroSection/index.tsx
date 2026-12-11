@@ -64,7 +64,7 @@ export function IntroSection() {
             </h1>
             <time
               className="date-line intro__date"
-              dateTime="2026-09-02T18:00"
+              dateTime={wedding.date}
               data-reveal="rise"
               data-reveal-delay="520"
             >

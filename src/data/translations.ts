@@ -100,9 +100,9 @@ export const translations = {
   close: { ka: 'დახურვა', ru: 'Закрыть', en: 'Close' },
   submitAgain: { ka: 'ხელახლა გაგზავნა', ru: 'Отправить ещё раз', en: 'Send again' },
   countdownSr: {
-    ka: 'ქორწილი გაიმართება 2026 წლის 2 სექტემბერს, 18:00 საათზე',
-    ru: 'Свадьба состоится 2 сентября 2026 года в 18:00',
-    en: 'The wedding takes place on 2 September 2026 at 18:00',
+    ka: 'ქორწილი გაიმართება 2027 წლის 18 იანვარს, 18:00 საათზე',
+    ru: 'Свадьба состоится 18 января 2027 года в 18:00',
+    en: 'The wedding takes place on 18 January 2027 at 18:00',
   },
   photoAlt1: { ka: 'დათა და ქეთი', ru: 'Дата и Кети', en: 'Data and Keti' },
   photoAlt2: { ka: 'წყვილის ფოტო', ru: 'Фото пары', en: 'Photo of the couple' },

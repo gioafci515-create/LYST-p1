@@ -4,13 +4,13 @@ export const wedding = {
   groom: { ka: 'დათა', ru: 'Дата', en: 'Data' },
   bride: { ka: 'ქეთი', ru: 'Кети', en: 'Keti' },
   initials: { first: 'D', second: 'K' },
-  date: '2026-09-02T18:00:00+04:00', // Georgia is UTC+4, no DST
+  date: '2027-01-18T18:00:00+04:00', // Georgia is UTC+4, no DST
   displayDate: {
-    ka: '2 სექტემბერი 2026',
-    ru: '2 сентября 2026',
-    en: '2 September 2026',
+    ka: '18 იანვარი 2027',
+    ru: '18 января 2027',
+    en: '18 January 2027',
   },
-  shortDate: '02.09.2026',
+  shortDate: '18.01.2027',
   rsvpDeadline: { ka: '10.08.2026-მდე', ru: 'до 10.08.2026', en: 'by 10.08.2026' },
   venue: {
     ka: 'ხეივნის ჩრდილში',

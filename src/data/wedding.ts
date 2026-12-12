@@ -11,7 +11,7 @@ export const wedding = {
     en: '18 January 2027',
   },
   shortDate: '18.01.2027',
-  rsvpDeadline: { ka: '10.08.2026-მდე', ru: 'до 10.08.2026', en: 'by 10.08.2026' },
+  rsvpDeadline: { ka: '31.12.2026-მდე', ru: 'до 31.12.2026', en: 'by 31.12.2026' },
   venue: {
     ka: 'ხეივნის ჩრდილში',
     ru: 'Хеивнис Чрдилши',
